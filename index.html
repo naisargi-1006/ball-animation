@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ball Drop and Background Change</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      background: linear-gradient(to top, #eb74d3, #acb6e5);
+      transition: background 1s ease-in-out;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .ball-container {
+      position: absolute;
+      bottom: 100px;
+    }
+
+    .ball {
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b);
+      border-radius: 50%;
+      animation: fallBounce 2.5s ease-in-out forwards;
+      position: relative;
+    }
+
+    .shadow {
+      width: 60px;
+      height: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 50%;
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      animation: shadowBounce 2.5s ease-in-out forwards;
+    }
+
+    @keyframes fallBounce {
+      0%   { transform: translateY(-100vh); }
+      60%  { transform: translateY(0); }
+      75%  { transform: translateY(-50px); }
+      85%  { transform: translateY(0); }
+      92%  { transform: translateY(-20px); }
+      98%  { transform: translateY(0); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes shadowBounce {
+      0%   { transform: scaleX(1); }
+      60%  { transform: scaleX(1.4); }
+      75%  { transform: scaleX(1); }
+      85%  { transform: scaleX(1.2); }
+      92%  { transform: scaleX(1); }
+      100% { transform: scaleX(1); }
+    }
+
+    .name-tag {
+      position: absolute;
+      bottom: 30px;
+      font-size: 22px;
+      font-weight: 600;
+      color: black;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 2s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      0%   { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Falling Ball (bounces and stops) -->
+  <div class="ball-container">
+    <div class="ball"></div>
+    <div class="shadow"></div>
+  </div>
+
+  <!-- Your Name -->
+  <div class="name-tag">Created by Naisargi Trivedi <br> Enrollment no.:240905040069
+  </div>
+
+  <script>
+    // Background changes after the ball finishes bouncing
+    setTimeout(() => {
+      document.body.style.background = 'linear-gradient(to right, #ffecd2, #fcb69f)';
+    }, 2500);
+  </script>
+</body>
+</html>
